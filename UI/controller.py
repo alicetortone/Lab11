@@ -58,7 +58,7 @@ class Controller:
         raggiungibili = self._model.get_reachable(self._current_stazione)
         self._view.lista_visualizzazione.controls.clear()
         self._view.lista_visualizzazione.controls.append(
-            ft.Text(f"Da '{self._current_stazione.nome}' è possibile raggiungere in treno {len(raggiungibili)} stazioni:"))
+            ft.Text(f"Da '{self._current_stazione.name}' è possibile raggiungere in treno {len(raggiungibili)} stazioni:"))
         for s in raggiungibili:
             self._view.lista_visualizzazione.controls.append(ft.Text(f"{s}"))
 
@@ -72,7 +72,7 @@ class Controller:
         if nodes is not None:
             for s in nodes:
                 # key = id della stazione (come stringa), text = nome mostrato
-                self._view.dd_stazione.options.append(ft.dropdown.Option(key=str(s.id), text=s.nome))
+                self._view.dd_stazione.options.append(ft.dropdown.Option(key=str(s.station_id), text=s.name))
 
         self._view.dd_stazione.update()
 
@@ -84,5 +84,5 @@ class Controller:
 
         # il value del dropdown è la key dell'opzione, cioè l'id della stazione
         id_stazione = int(e.control.value)
-        self._current_stazione = next((s for s in self._model.get_nodes() if s.id == id_stazione), None)
+        self._current_stazione = next((s for s in self._model.get_nodes() if s.station_id == id_stazione), None)
         print("Stazione selezionata:", self._current_stazione)
